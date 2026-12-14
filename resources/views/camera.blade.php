@@ -44,7 +44,7 @@
                         aria-checked="false"
                         data-frame-id="{{ $id }}"
                     >
-                        <img src="{{ asset($frame['image']) }}" alt="Frame {{ $frame['name'] }}">
+                        <img src="/{{ $frame['image'] }}" alt="Frame {{ $frame['name'] }}">
                         <span>{{ $frame['name'] }}</span>
                     </button>
                 @endforeach
@@ -114,5 +114,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/photobooth.js') }}?v={{ @filemtime(public_path('js/photobooth.js')) ?: 1 }}" defer></script>
+    <script src="/js/photobooth.js?v={{ @filemtime(public_path('js/photobooth.js')) ?: 1 }}" defer></script>
 @endpush

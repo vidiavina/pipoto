@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Pipoto') [¯◉°]</title>
-    <link rel="icon" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/pipoto.css') }}?v={{ @filemtime(public_path('css/pipoto.css')) ?: 1 }}">
+    <link rel="stylesheet" href="/css/pipoto.css?v={{ @filemtime(public_path('css/pipoto.css')) ?: 1 }}">
 </head>
 <body class="@yield('body-class', 'page-polka')">
     <header class="topbar">
