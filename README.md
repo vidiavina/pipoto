@@ -44,6 +44,24 @@ Lalu buka <http://localhost:8000>.
 > Kamera browser hanya bisa diakses dari `localhost` atau situs HTTPS.
 > Kalau dibuka dari alamat lain, gunakan fitur **Upload 3 foto**.
 
+## Deploy ke Vercel
+
+Repo ini sudah dilengkapi `api/index.php`, `vercel.json`, dan `.vercelignore`
+untuk menjalankan Laravel di Vercel memakai runtime komunitas
+`vercel-php@0.7.4` (PHP 8.3).
+
+1. Push repo ini ke GitHub.
+2. Buka <https://vercel.com/new>, login, lalu import repository `pipoto`.
+3. Di bagian *Environment Variables*, tambahkan `APP_KEY` dengan nilai dari
+   perintah `php artisan key:generate --show` di laptopmu.
+4. Klik **Deploy**.
+
+Catatan: filesystem Vercel bersifat sementara, jadi foto History yang
+tersimpan di server bisa hilang saat instance berganti/deploy ulang.
+Fitur kamera dan Download PNG tetap berjalan penuh karena diproses di
+browser. Untuk History permanen, jalankan Pipoto di hosting PHP biasa
+(mis. XAMPP/VPS) atau sambungkan object storage.
+
 ## Cara Kerja Frame
 
 Aset frame ada di `public/frames/`:
