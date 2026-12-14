@@ -10,6 +10,7 @@
         { "src": "/(.*)", "dest": "/api/index.php" }
     ],
     "env": {
+        "APP_KEY": "base64:zq2NyYlAOacaUoWQg/U4HZ6iVycDolqxsi9yhkFVArY=",
         "APP_ENV": "production",
         "APP_DEBUG": "false",
         "CACHE_STORE": "array",
