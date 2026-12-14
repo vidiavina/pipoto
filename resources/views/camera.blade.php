@@ -8,7 +8,7 @@
         class="camera-page"
         id="photobooth"
         data-frames='@json($frames)'
-        data-store-url="{{ route('photos.store') }}"
+        data-store-url="{{ route('photos.store', [], false) }}"
     >
         <div class="stage-wrap">
             <div class="stage" id="stage">
