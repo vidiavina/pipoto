@@ -24,8 +24,9 @@ halaman *Welcome*, halaman kamera dengan tombol *Choose Frame* dan
   lalu foto digabungkan ke frame memakai Canvas.
 - **Upload 3 foto** — alternatif kalau kamera tidak bisa diakses.
 - **Download PNG** — hasil strip langsung terdownload.
-- **History** — hasil foto bisa disimpan ke server (database SQLite +
-  `storage/app/public/photos`), dilihat lagi, didownload, atau dihapus.
+- **History** — hasil foto bisa disimpan ke server sebagai file gambar di
+  `storage/app/private/photos`, dilihat lagi, didownload, atau dihapus.
+  Tidak perlu database, migrasi, atau `storage:link`.
 
 ## Cara Menjalankan
 
@@ -35,9 +36,6 @@ Butuh PHP 8.2+ dan Composer.
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
-php artisan migrate
-php artisan storage:link
 php artisan serve
 ```
 
@@ -67,11 +65,9 @@ kucing, ikan, dll.) tetap terlihat di atas foto, persis seperti desainnya.
 ## Struktur Penting
 
 ```
-app/Http/Controllers/PhotoController.php   # simpan, download, hapus foto History
-app/Models/Photo.php                       # model foto tersimpan
+app/Http/Controllers/PhotoController.php   # simpan, tampilkan, download, hapus foto History
 config/photobooth.php                      # daftar frame + koordinat slot foto
-database/migrations/..._create_photos_table.php
-public/css/pipoto.css                      # styling (polkadot, pink, cokelat)
+public/css/pipoto.css                      # styling responsif (polkadot, pink, cokelat)
 public/js/photobooth.js                    # kamera, countdown, gabung foto + frame
 public/frames/                             # aset frame + overlay transparan
 resources/views/home.blade.php             # halaman Welcome

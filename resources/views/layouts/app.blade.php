@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/pipoto.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pipoto.css') }}?v={{ @filemtime(public_path('css/pipoto.css')) ?: 1 }}">
 </head>
 <body class="@yield('body-class', 'page-polka')">
     <header class="topbar">

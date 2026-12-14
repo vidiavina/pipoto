@@ -114,5 +114,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/photobooth.js') }}" defer></script>
+    <script src="{{ asset('js/photobooth.js') }}?v={{ @filemtime(public_path('js/photobooth.js')) ?: 1 }}" defer></script>
 @endpush

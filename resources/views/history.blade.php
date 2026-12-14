@@ -29,8 +29,8 @@
                             <span>{{ $photo->created_at->translatedFormat('d M Y, H:i') }}</span>
                         </div>
                         <div class="history-actions">
-                            <a class="btn btn-pink btn-small" href="{{ route('photos.download', $photo) }}">Download</a>
-                            <form method="POST" action="{{ route('photos.destroy', $photo) }}" onsubmit="return confirm('Hapus foto ini dari History?')">
+                            <a class="btn btn-pink btn-small" href="{{ route('photos.download', $photo->filename) }}">Download</a>
+                            <form method="POST" action="{{ route('photos.destroy', $photo->filename) }}" onsubmit="return confirm('Hapus foto ini dari History?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-soft btn-small">Hapus</button>

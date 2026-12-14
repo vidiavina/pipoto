@@ -46,6 +46,7 @@
     let stream = null;
     let capturing = false;
     let resultDataUrl = null;
+    let resultCanvas = null;
     let savedResult = false;
 
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -301,6 +302,7 @@
         const overlay = await loadImage(assetBase + frame.overlay);
         ctx.drawImage(overlay, 0, 0, canvas.width, canvas.height);
 
+        resultCanvas = canvas;
         resultDataUrl = canvas.toDataURL('image/png');
         savedResult = false;
         saveBtn.disabled = false;
@@ -319,34 +321,42 @@
     /* ---------- Simpan & ulangi ---------- */
 
     saveBtn.addEventListener('click', async () => {
-        if (!resultDataUrl || savedResult) return;
+        if (!resultCanvas || savedResult) return;
         saveBtn.disabled = true;
         saveStatus.textContent = 'Menyimpan…';
 
         try {
+            // Kirim sebagai file JPEG terkompres (multipart), bukan data URL
+            // PNG raksasa, supaya tidak menabrak batas upload PHP di XAMPP.
+            const blob = await new Promise((resolve) =>
+                resultCanvas.toBlob(resolve, 'image/jpeg', 0.88));
+            if (!blob) throw new Error('Browser gagal membuat file gambar.');
+
+            const formData = new FormData();
+            formData.append('frame', selectedFrameId);
+            formData.append('image', blob, 'pipoto.jpg');
+
             const response = await fetch(storeUrl, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': csrfToken,
                 },
-                body: JSON.stringify({
-                    frame: Number(selectedFrameId),
-                    image: resultDataUrl,
-                }),
+                body: formData,
             });
 
-            if (!response.ok) throw new Error('Gagal menyimpan');
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.message || `Server menjawab ${response.status}.`);
+            }
 
-            const data = await response.json();
             savedResult = true;
             saveBtn.textContent = 'Tersimpan ✓';
             saveStatus.innerHTML =
                 `Foto tersimpan. Lihat di <a href="${data.history_url}">History</a>.`;
         } catch (error) {
             saveBtn.disabled = false;
-            saveStatus.textContent = 'Gagal menyimpan. Coba lagi ya.';
+            saveStatus.textContent = `Gagal menyimpan: ${error.message} Coba lagi ya.`;
         }
     });
 
